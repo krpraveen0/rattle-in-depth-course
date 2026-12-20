@@ -1,0 +1,11 @@
+pub mod MaxSpec
+
+from Lesson.MaxSpec use larger
+from Prim.Native.Nat use ℕ, ◌≤◌
+from std.Path use refl, ◌≡◌
+
+pub larger_bounds_both : (x y : ℕ) → (x ≤ larger x y) × (y ≤ larger x y)
+larger_bounds_both x y = grind
+
+pub boundary : larger 0 255 ≡ 255
+boundary = refl

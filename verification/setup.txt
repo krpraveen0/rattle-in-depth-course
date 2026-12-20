@@ -1,0 +1,93 @@
+info: profile set to 'default'
+info: default host triple is x86_64-unknown-linux-gnu
+info: skipping toolchain installation
+
+
+Rust is installed now. Great!
+
+To get started you need Cargo's bin directory 
+(/workspace/scratch/411bb5f0377e/rattle-in-depth-course/.lab-work/cargo/bin) in
+your PATH
+environment variable. This has not been done automatically.
+
+To configure your current shell, you need to source
+the corresponding env file under 
+/workspace/scratch/411bb5f0377e/rattle-in-depth-course/.lab-work/cargo.
+
+This is usually done by running one of the following (note the leading DOT):
+. "/workspace/scratch/411bb5f0377e/rattle-in-depth-course/.lab-work/cargo/env" 
+# For sh/bash/zsh/ash/dash/pdksh
+source 
+"/workspace/scratch/411bb5f0377e/rattle-in-depth-course/.lab-work/cargo/env.fish"
+# For fish
+source 
+$"/workspace/scratch/411bb5f0377e/rattle-in-depth-course/.lab-work/cargo/env.nu"
+# For nushell
+info: syncing channel updates for 'nightly-2026-08-15-x86_64-unknown-linux-gnu'
+info: latest update on 2026-08-15, rust version 1.99.0-nightly (d453bdd8f 2026-08-14)
+info: downloading component 'cargo'
+info: downloading component 'rust-std'
+info: downloading component 'rustc'
+info: installing component 'cargo'
+info: installing component 'rust-std'
+info: installing component 'rustc'
+
+  nightly-2026-08-15-x86_64-unknown-linux-gnu installed - rustc 1.99.0-nightly (d453bdd8f 2026-08-14)
+
+info: default toolchain set to 'nightly-2026-08-15-x86_64-unknown-linux-gnu'
+info: checking for self-update
+info: downloading self-update
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded mimalloc v0.1.52
+  Downloaded zmij v1.0.23
+  Downloaded itoa v1.0.18
+  Downloaded num-integer v0.1.47
+  Downloaded shlex v2.0.1
+  Downloaded find-msvc-tools v0.1.11
+  Downloaded autocfg v1.5.0
+  Downloaded memchr v2.8.3
+  Downloaded serde_core v1.0.229
+  Downloaded num-traits v0.2.19
+  Downloaded num-bigint v0.4.6
+  Downloaded cc v1.4.3
+  Downloaded serde_json v1.0.151
+  Downloaded libmimalloc-sys v0.1.49
+  Downloaded libc v0.2.189
+   Compiling libc v0.2.189
+   Compiling autocfg v1.5.0
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling num-traits v0.2.19
+   Compiling serde_json v1.0.151
+   Compiling antt-appendvec v0.0.0 (/workspace/scratch/411bb5f0377e/rattle-in-depth-course/.lab-work/upstream/antt/crates/antt-appendvec)
+   Compiling num-integer v0.1.47
+   Compiling num-bigint v0.4.6
+   Compiling antt-bytes v0.0.0 (/workspace/scratch/411bb5f0377e/rattle-in-depth-course/.lab-work/upstream/antt/crates/antt-bytes)
+   Compiling antt-ide v0.0.0 (/workspace/scratch/411bb5f0377e/rattle-in-depth-course/.lab-work/upstream/antt/crates/antt-ide)
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.18
+   Compiling find-msvc-tools v0.1.11
+   Compiling shlex v2.0.1
+   Compiling antt-matches v0.0.0 (/workspace/scratch/411bb5f0377e/rattle-in-depth-course/.lab-work/upstream/antt/crates/antt-matches)
+   Compiling cc v1.4.3
+   Compiling antt-values v0.0.0 (/workspace/scratch/411bb5f0377e/rattle-in-depth-course/.lab-work/upstream/antt/crates/antt-values)
+   Compiling antt-terms v0.0.0 (/workspace/scratch/411bb5f0377e/rattle-in-depth-course/.lab-work/upstream/antt/crates/antt-terms)
+   Compiling antt-tree v0.0.0 (/workspace/scratch/411bb5f0377e/rattle-in-depth-course/.lab-work/upstream/antt/crates/antt-tree)
+   Compiling antt-refiner v0.0.0 (/workspace/scratch/411bb5f0377e/rattle-in-depth-course/.lab-work/upstream/antt/crates/antt-refiner)
+   Compiling antt-text v0.0.0 (/workspace/scratch/411bb5f0377e/rattle-in-depth-course/.lab-work/upstream/antt/crates/antt-text)
+   Compiling libmimalloc-sys v0.1.49
+   Compiling antt-elab v0.0.0 (/workspace/scratch/411bb5f0377e/rattle-in-depth-course/.lab-work/upstream/antt/crates/antt-elab)
+   Compiling antt-tactics v0.0.0 (/workspace/scratch/411bb5f0377e/rattle-in-depth-course/.lab-work/upstream/antt/crates/antt-tactics)
+   Compiling antt-formats v0.0.0 (/workspace/scratch/411bb5f0377e/rattle-in-depth-course/.lab-work/upstream/antt/crates/antt-formats)
+   Compiling antt-judge v0.0.0 (/workspace/scratch/411bb5f0377e/rattle-in-depth-course/.lab-work/upstream/antt/kernels/judge)
+   Compiling antt-native v0.0.0 (/workspace/scratch/411bb5f0377e/rattle-in-depth-course/.lab-work/upstream/antt/crates/antt-native)
+   Compiling antt-lsp v0.0.0 (/workspace/scratch/411bb5f0377e/rattle-in-depth-course/.lab-work/upstream/antt/crates/antt-lsp)
+   Compiling antt-process-sys v0.0.0 (/workspace/scratch/411bb5f0377e/rattle-in-depth-course/.lab-work/upstream/antt/crates/antt-process-sys)
+   Compiling antt v0.0.0 (/workspace/scratch/411bb5f0377e/rattle-in-depth-course/.lab-work/upstream/antt/crates/antt)
+   Compiling antt-meter v0.0.0 (/workspace/scratch/411bb5f0377e/rattle-in-depth-course/.lab-work/upstream/antt/crates/antt-meter)
+   Compiling mimalloc v0.1.52
+   Compiling antt-cli v0.0.0 (/workspace/scratch/411bb5f0377e/rattle-in-depth-course/.lab-work/upstream/antt/crates/antt-cli)
+    Finished `release` profile [optimized] target(s) in 7m 29s
+Upstream source ready at revision 3237c1496bb7566637d2bacf51c67d8c984d4e56
+rustc 1.99.0-nightly (d453bdd8f 2026-08-14)

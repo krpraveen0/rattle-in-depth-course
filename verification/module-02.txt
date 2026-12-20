@@ -1,0 +1,12 @@
+$ antt check --no-cache src/Bounded.antt
+src/Bounded.antt: 1 declaration(s) admitted, 0 rejected, 0 with holes; native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 2 of the kernel item(s) this session admitted
+exit=0
+
+$ antt check --no-cache src/Missing.antt
+src/Missing.antt:4:32: goal ?missing_bound in `increment_fits`
+    x : ℕ
+    within_byte : x < 256
+  ⊢ x + 1 < 256  (unfolded: suc (x + 1) ≤ 256)
+    (to paste this, add: from Prim.Native.Nat use suc, ◌≤◌)
+src/Missing.antt: 0 declaration(s) admitted, 0 rejected, 1 with holes; native code enabled (nat: "native-extensions" in the project file): it answered in none of the checks by which this session admitted an item
+exit=1

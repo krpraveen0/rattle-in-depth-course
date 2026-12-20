@@ -1,0 +1,140 @@
+$ bash scripts/run-lab.sh 01
+System: Linux/x86_64
+Pinned upstream: 3237c1496bb7566637d2bacf51c67d8c984d4e56
+rustc 1.99.0-nightly (d453bdd8f 2026-08-14)
+
+Top-level projects
+antt
+rattle
+skills
+x86-model
+
+Build-tool pins
+9.3.1
+leanprover/lean4:v4.33.1
+
+CLI dispatch
+    match arguments.step {
+        Step::Expand => expand::run(&arguments, &pool),
+        Step::Logic => proofs::logic(&arguments),
+        Step::Contracts => proofs::contracts(&arguments, &pool),
+        Step::Theorem => proofs::theorem(&arguments, &pool),
+        Step::Typing => proofs::typing(&arguments),
+        Step::Verdict if arguments.image.is_some() => {
+            proofs::conditional_verdict(&arguments, &pool)
+        }
+        Step::Verdict => proofs::verdict(&arguments, &pool),
+        Step::Interpret => interpret::run(&arguments),
+        Step::Build => {
+            build::build(&arguments, &pool, &started, most)?;
+            pool.end(started);
+            Ok(())
+        }
+        Step::Bodies => bodies::bodies(&arguments, &pool),
+        Step::Export => bodies::export(&arguments),
+        Step::Object if !matches!(arguments.level(), Level::Baseline) => {
+            bodies::object(&arguments, &pool)
+        }
+        Step::Interface
+        | Step::CodegenInterface
+        | Step::Shims
+        | Step::Mir
+        | Step::Object
+        | Step::Imports
+        | Step::Link => { cli::compile(&arguments, &pool) }
+        Step::TestList => testing::list(&arguments, &pool),
+    }
+
+Proof and refinement entry points
+rattle/compiler/proving/prover/src/verdict.rt:299:fn program_theorem<level l>(
+rattle/compiler/backend/refinement/linux/specs/Executable.antt:370:pub record IsCompiledFrom (defaults : RuntimeConfig) (program : Program) (main : FunctionId)
+$ bash scripts/run-lab.sh 02
+$ antt check --no-cache src/Bounded.antt
+src/Bounded.antt: 1 declaration(s) admitted, 0 rejected, 0 with holes; native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 2 of the kernel item(s) this session admitted
+exit=0
+
+$ antt check --no-cache src/Missing.antt
+src/Missing.antt:4:32: goal ?missing_bound in `increment_fits`
+    x : ℕ
+    within_byte : x < 256
+  ⊢ x + 1 < 256  (unfolded: suc (x + 1) ≤ 256)
+    (to paste this, add: from Prim.Native.Nat use suc, ◌≤◌)
+src/Missing.antt: 0 declaration(s) admitted, 0 rejected, 1 with holes; native code enabled (nat: "native-extensions" in the project file): it answered in none of the checks by which this session admitted an item
+exit=1
+$ bash scripts/run-lab.sh 03
+$ antt nf --whole --no-cache src/Parse.antt good_parses
+src/Parse.antt: note: this answer rests on 3 native extension(s) enabled (--allow-native-ext, or the project file) (`antt report` has more, under `trust`)
+true
+
+$ antt nf --whole --no-cache src/Parse.antt bad_parses
+src/Parse.antt: note: this answer rests on 3 native extension(s) enabled (--allow-native-ext, or the project file) (`antt report` has more, under `trust`)
+false
+$ bash scripts/run-lab.sh 04
+Upstream contract and body
+pub fn max(x: u8, y: u8) -> u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x < y { y } else { x }
+}
+
+Upstream generated-record proof
+pub max {𝓁} : needs.max-needs {𝓁}
+max = record { returns = λ known. elim known.if-x-y.branch [ inl way ↦ grind_qf | inr way ↦ grind_qf ] }
+
+Executable operator definitions in MIR
+rattle/logic/semantics/language/src/Syntax.antt:74:pub data Operand : Type 0 where
+
+$ antt check --no-cache src/Lib.antt
+src/Lib.antt: 2 declaration(s) admitted, 0 rejected, 0 with holes; native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 20 of the kernel item(s) this session admitted
+exit=0
+$ bash scripts/run-lab.sh 05
+$ antt nf --whole --no-cache --step-limit 2000000000 src/Lib.antt one_byte_encoding
+src/Lib.antt: note: this answer rests on 1 native extension(s) enabled (--allow-native-ext, or the project file) (`antt report` has more, under `trust`)
+true
+
+$ antt nf --whole --no-cache --step-limit 2000000000 src/Lib.antt decodes_to_nop
+src/Lib.antt: note: this answer rests on 1 native extension(s) enabled (--allow-native-ext, or the project file) (`antt report` has more, under `trust`)
+true
+
+$ objdump -D -b binary -m i386:x86-64 nop.bin
+
+nop.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000000000 <.data>:
+   0:	90                   	nop
+
+$ sha256sum nop.bin
+9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd  nop.bin
+$ bash scripts/run-lab.sh 06
+$ antt check --no-cache src/Proofs/Modulo.antt
+src/Proofs/Modulo.antt: 9 declaration(s) admitted, 0 rejected, 0 with holes; native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 547 of the kernel item(s) this session admitted
+exit=0
+
+Shipped theorems in Proofs/Modulo.antt
+20:  pub modulo-lt : (a : ℤ) → modulo a n < n
+42:  pub modulo-add : (a b : ℤ) → modulo (a +ℤ b) n ≡ (modulo a n + modulo b n) % n
+52:  pub modulo-sub : (a b : ℤ) → modulo (a -ℤ b) n ≡ (modulo a n + (n - modulo b n)) % n
+56:  pub modulo-mul : (a b : ℤ) → modulo (a *ℤ b) n ≡ modulo a n * modulo b n % n
+$ bash scripts/run-lab.sh 07
+$ antt check --no-cache src/Lib.antt
+src/Lib.antt: 5 declaration(s) admitted, 0 rejected, 0 with holes; native code enabled (nat, char, string: "native-extensions" in the project file): it answered in the checks of 1052 of the kernel item(s) this session admitted
+exit=0
+
+$ antt nf --whole --no-cache src/Lib.antt parses_policy
+src/Lib.antt: note: this answer rests on 3 native extension(s) enabled (--allow-native-ext, or the project file) (`antt report` has more, under `trust`)
+true
+
+$ time python3 module-07/budget.py
+available=  0 cost=  0 remaining=  0
+available=  9 cost=  4 remaining=  5
+available=  9 cost=  9 remaining=  0
+available=  9 cost= 10 remaining=  9
+available=255 cost=255 remaining=  0
+checked=65536 accepted=32896 refused=32640
+
+real	0m0.029s
+user	0m0.018s
+sys	0m0.007s

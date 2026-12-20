@@ -1,0 +1,2 @@
+Machine: Linux/x86_64; logical CPUs: 9; MemTotal: 10206448 KiB
+Full bootstrap needs a 32 GiB or larger x86-64 Linux machine.

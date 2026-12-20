@@ -1,0 +1,14 @@
+from Lesson.Inputs use bad, good
+from Rattle.base.specs.Text use Text
+from Rattle.syntax.specs.Grammar use file
+from std.Bool use Bool, false, true
+from std.Option use none, some
+
+abbrev parses : Text → Bool
+parses code = elim (file code) [ some _ ↦ true | none ↦ false ]
+
+pub good_parses : Bool
+good_parses = parses good
+
+pub bad_parses : Bool
+bad_parses = parses bad

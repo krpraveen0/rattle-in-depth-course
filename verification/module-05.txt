@@ -1,0 +1,20 @@
+$ antt nf --whole --no-cache --step-limit 2000000000 src/Lib.antt one_byte_encoding
+src/Lib.antt: note: this answer rests on 1 native extension(s) enabled (--allow-native-ext, or the project file) (`antt report` has more, under `trust`)
+true
+
+$ antt nf --whole --no-cache --step-limit 2000000000 src/Lib.antt decodes_to_nop
+src/Lib.antt: note: this answer rests on 1 native extension(s) enabled (--allow-native-ext, or the project file) (`antt report` has more, under `trust`)
+true
+
+$ objdump -D -b binary -m i386:x86-64 nop.bin
+
+nop.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000000000 <.data>:
+   0:	90                   	nop
+
+$ sha256sum nop.bin
+9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd  nop.bin

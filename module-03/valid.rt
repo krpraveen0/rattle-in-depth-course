@@ -1,0 +1,4 @@
+#[total]
+pub fn ceiling(value: u8, maximum: u8) -> u8 {
+    if value <= maximum { value } else { maximum }
+}

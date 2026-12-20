@@ -1,0 +1,4 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌<◌
+
+pub increment_fits : (x : ℕ) → x < 255 → x + 1 < 256
+increment_fits x below = omega below

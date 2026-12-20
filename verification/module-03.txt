@@ -1,0 +1,7 @@
+$ antt nf --whole --no-cache src/Parse.antt good_parses
+src/Parse.antt: note: this answer rests on 3 native extension(s) enabled (--allow-native-ext, or the project file) (`antt report` has more, under `trust`)
+true
+
+$ antt nf --whole --no-cache src/Parse.antt bad_parses
+src/Parse.antt: note: this answer rests on 3 native extension(s) enabled (--allow-native-ext, or the project file) (`antt report` has more, under `trust`)
+false

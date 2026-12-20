@@ -1,0 +1,4 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌<◌
+
+pub increment_fits : (x : ℕ) → x < 256 → x + 1 < 256
+increment_fits x within_byte = ?missing_bound

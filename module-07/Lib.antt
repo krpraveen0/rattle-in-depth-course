@@ -1,0 +1,25 @@
+pub mod BudgetSpec
+pub mod Inputs
+
+from Lesson.BudgetSpec use left
+from Lesson.Inputs use policy
+from Prim.Native.Nat use ℕ, ◌<◌, ◌≤◌
+from Rattle.syntax.specs.Grammar use file
+from std.Bool use Bool, false, true
+from std.Option use none, some
+from std.Path use refl, ◌≡◌
+
+pub no_growth : (available cost : ℕ) → left available cost ≤ available
+no_growth available cost = grind
+
+pub preserves_byte : (available cost : ℕ) → available < 256 → left available cost < 256
+preserves_byte available cost within = omega (no_growth available cost, within)
+
+pub paid : left 9 4 ≡ 5
+paid = refl
+
+pub refused : left 9 10 ≡ 9
+refused = refl
+
+pub parses_policy : Bool
+parses_policy = elim (file policy) [ some _ ↦ true | none ↦ false ]

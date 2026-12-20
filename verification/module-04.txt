@@ -1,0 +1,17 @@
+Upstream contract and body
+pub fn max(x: u8, y: u8) -> u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x < y { y } else { x }
+}
+
+Upstream generated-record proof
+pub max {𝓁} : needs.max-needs {𝓁}
+max = record { returns = λ known. elim known.if-x-y.branch [ inl way ↦ grind_qf | inr way ↦ grind_qf ] }
+
+Executable operator definitions in MIR
+rattle/logic/semantics/language/src/Syntax.antt:74:pub data Operand : Type 0 where
+
+$ antt check --no-cache src/Lib.antt
+src/Lib.antt: 2 declaration(s) admitted, 0 rejected, 0 with holes; native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 20 of the kernel item(s) this session admitted
+exit=0

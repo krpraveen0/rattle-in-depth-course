@@ -1,0 +1,6 @@
+#[total]
+pub fn remaining(available: u8, cost: u8) -> u8
+    ensures { result ≡ specs.left available cost }
+{
+    if cost <= available { available - cost } else { available }
+}

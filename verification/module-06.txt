@@ -1,0 +1,9 @@
+$ antt check --no-cache src/Proofs/Modulo.antt
+src/Proofs/Modulo.antt: 9 declaration(s) admitted, 0 rejected, 0 with holes; native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 547 of the kernel item(s) this session admitted
+exit=0
+
+Shipped theorems in Proofs/Modulo.antt
+20:  pub modulo-lt : (a : ℤ) → modulo a n < n
+42:  pub modulo-add : (a b : ℤ) → modulo (a +ℤ b) n ≡ (modulo a n + modulo b n) % n
+52:  pub modulo-sub : (a b : ℤ) → modulo (a -ℤ b) n ≡ (modulo a n + (n - modulo b n)) % n
+56:  pub modulo-mul : (a b : ℤ) → modulo (a *ℤ b) n ≡ modulo a n * modulo b n % n

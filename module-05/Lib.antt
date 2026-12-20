@@ -1,0 +1,19 @@
+use X86.Decode.Encodable.{decodeBytes}
+use X86.Encode.Encoder.{encode}
+use X86.Encode.Portable.{baseline}
+use X86.Init.{Bool, [], eqBits, false, some, true, ◌#◌, ◌==◌, ◌∷◌}
+use X86.State.Mode.Mode.{long64}
+use X86.Syntax.General.Move.{nop}
+use X86.Syntax.Instr.Instr.{move}
+
+pub one_byte_encoding : Bool
+one_byte_encoding = elim (encode (baseline long64 []) (move nop)) [
+  | some (b ∷ []) ↦ b == (0x90 # 8)
+  | _ ↦ false
+]
+
+pub decodes_to_nop : Bool
+decodes_to_nop = elim (decodeBytes (baseline long64 []) [ 0x90 # 8 ]) [
+  | some (move nop) ↦ true
+  | _ ↦ false
+]
