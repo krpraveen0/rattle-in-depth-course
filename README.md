@@ -42,8 +42,10 @@ The course downloads [Anthropic's Rattle repository](https://github.com/anthropi
 
 ## Verification
 
-All seven main labs passed in an isolated Debian 13 x86-64 environment using the repository's setup and runner. The module pages embed the complete per-lab stdout and stderr capture. Timings reflect the recorded host, and a learner's timing will vary.
+All seven main labs passed in an isolated Debian 13 x86-64 environment. A second run built the pinned devcontainer Dockerfile and passed the same seven labs as the `vscode` user with four CPUs and 8 GiB of RAM. The module pages embed the complete per-lab stdout and stderr from the first run. Timings reflect the recorded host. [Devcontainer verification](https://github.com/krpraveen0/rattle-in-depth-course/actions/runs/50584773219)
 
 [Complete lab run](verification/run-all.txt) · [Toolchain setup log](verification/setup.txt) · [Full-bootstrap prerequisite check](verification/full-compiler.txt) · [Module 05 raw instruction](verification/nop.bin)
+
+The reference-compiler companion lowered the Module 03 and 07 fixtures to MIR, generated a Linux ELF, and ran its native checks successfully. [Native transcript](verification/stage0.txt) · [ELF artifact](verification/stage0-demo.elf)
 
 The full-bootstrap prerequisite check exited 2 because this verification host had 10,206,448 KiB of physical memory. The bootstrap, the Bazel demos and the capstone crate's compiled Rattle proofs require the companion's larger machine. They were outside this run.

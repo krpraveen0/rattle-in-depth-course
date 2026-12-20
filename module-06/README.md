@@ -42,3 +42,12 @@ Shipped theorems in Proofs/Modulo.antt
 52:  pub modulo-sub : (a b : ℤ) → modulo (a -ℤ b) n ≡ (modulo a n + (n - modulo b n)) % n
 56:  pub modulo-mul : (a b : ℤ) → modulo (a *ℤ b) n ≡ modulo a n * modulo b n % n
 ```
+
+## Rechecking the bootstrap backend
+
+The reference-compiler run in Module 07 also checks the upstream `rattle/bootstrap/proof/src/Theorem.antt` directly with AnTT. The following is the complete proof log from that run. The theorem is for the small bootstrap backend and assumes fault-free MIR. The tool's reported memory limit is a configured upper bound. [Complete raw proof log](../verification/stage0-backend-proof.txt)
+
+```text
+src/Compiled.antt: note: 258 note(s) or warning(s) in 119 imported module(s) aren't shown. `antt report src/Compiled.antt` lists them
+src/Compiled.antt: 1 declaration(s) admitted, 0 rejected, 0 with holes; from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything): 2380 of 2390 imported module(s) whole (112937 kernel item(s)), 1 module(s) in part (7 declaration group(s)); native code enabled (nat, char, string: "native-extensions" in the project file): it answered in the checks of 45 of the kernel item(s) this session admitted, and the items admitted on trust had no check in it; 1116 module(s) taken from the cache import an extension's module themselves: the runs that cached them, and those that cached what rests on them, checked with native code enabled; each task was allowed 400000000000 steps (--step-limit; the default is 50000000) and 256GiB of values (--memory-limit; the default is 8GiB)
+```
