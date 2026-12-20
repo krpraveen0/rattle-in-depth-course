@@ -1,0 +1,16 @@
+use crate::decision::{Decision, decide};
+
+#[derive(Drop)]
+pub struct Wallet {
+    pub available: u8,
+}
+
+pub fn charge(wallet: &mut Wallet, cost: u8) -> bool {
+    match decide(wallet.available, cost) {
+        Decision::Approved(remaining) => {
+            wallet.available = remaining;
+            true
+        }
+        Decision::Declined(_) => false,
+    }
+}

@@ -1,0 +1,35 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌<◌, ◌≤◌
+from native.Bool use leb
+from std.Bool use cond
+from std.Path use refl, ◌≡◌
+
+abbrev pub after : ℕ → ℕ → ℕ
+after available cost = cond (leb cost available) (available - cost) available
+
+pub no_growth : (available cost : ℕ) → after available cost ≤ available
+no_growth available cost = grind
+
+pub fits_byte : (available cost : ℕ) → available < 256 → after available cost < 256
+fits_byte available cost below = omega (no_growth available cost, below)
+
+pub exact_debit : (available cost : ℕ) → cost ≤ available → after available cost + cost ≡ available
+exact_debit available cost enough = grind enough
+
+pub decline_preserves : (available cost : ℕ) → available < cost → after available cost ≡ available
+decline_preserves available cost short = grind short
+
+pub spend_example : after 9 4 ≡ 5
+spend_example = refl
+
+pub decline_example : after 9 10 ≡ 9
+decline_example = refl
+
+pub approve_step : (approved declined pending requests : ℕ) → 0 < pending →
+    approved + declined + pending ≡ requests →
+    (approved + 1) + declined + (pending - 1) ≡ requests
+approve_step approved declined pending requests positive invariant = omega (positive, invariant)
+
+pub decline_step : (approved declined pending requests : ℕ) → 0 < pending →
+    approved + declined + pending ≡ requests →
+    approved + (declined + 1) + (pending - 1) ≡ requests
+decline_step approved declined pending requests positive invariant = omega (positive, invariant)

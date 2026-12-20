@@ -1,0 +1,5 @@
+Quick runtime checks using rustc with overflow checks enabled
+Quick project executable exit=0
+
+Independent proof check using the pinned AnTT
+src/Lib.antt: 9 declaration(s) admitted, 0 rejected, 0 with holes; native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 31 of the kernel item(s) this session admitted

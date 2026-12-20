@@ -1,0 +1,26 @@
+use crate::wallet::{Wallet, charge};
+
+#[derive(Drop)]
+pub struct Report {
+    pub approved: u8,
+    pub declined: u8,
+    pub remaining: u8,
+}
+
+pub fn run_batch(initial: u8, cost: u8, requests: u8) -> Report {
+    let mut wallet = Wallet { available: initial };
+    let mut pending = requests;
+    let mut approved = 0u8;
+    let mut declined = 0u8;
+
+    while pending > 0 {
+        if charge(&mut wallet, cost) {
+            approved = approved + 1;
+        } else {
+            declined = declined + 1;
+        }
+        pending = pending - 1;
+    }
+
+    Report { approved, declined, remaining: wallet.available }
+}

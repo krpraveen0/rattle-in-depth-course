@@ -1,0 +1,49 @@
+mod cap;
+mod decision;
+mod wallet;
+mod batch;
+
+fn main() -> u8 {
+    if cap::cap(3, 10) != 3 || cap::cap(10, 10) != 10 || cap::cap(255, 10) != 10 {
+        return 1;
+    }
+
+    match decision::decide(9, 9) {
+        decision::Decision::Approved(0) => (),
+        _ => return 2,
+    };
+    match decision::decide(9, 10) {
+        decision::Decision::Declined(9) => (),
+        _ => return 2,
+    };
+    match decision::decide(0, 0) {
+        decision::Decision::Approved(0) => (),
+        _ => return 2,
+    };
+
+    let mut purse = wallet::Wallet { available: 9 };
+    if wallet::charge(&mut purse, 10) || purse.available != 9 {
+        return 3;
+    }
+    if !wallet::charge(&mut purse, 4) || purse.available != 5 {
+        return 3;
+    }
+
+    let report = batch::run_batch(9, 4, 4);
+    if report.approved != 2 || report.declined != 2 || report.remaining != 1 {
+        return 4;
+    }
+    let empty = batch::run_batch(9, 4, 0);
+    if empty.approved != 0 || empty.declined != 0 || empty.remaining != 9 {
+        return 4;
+    }
+    let free = batch::run_batch(0, 0, 255);
+    if free.approved != 255 || free.declined != 0 || free.remaining != 0 {
+        return 4;
+    }
+    let denied = batch::run_batch(0, 1, 255);
+    if denied.approved != 0 || denied.declined != 255 || denied.remaining != 0 {
+        return 4;
+    }
+    0
+}

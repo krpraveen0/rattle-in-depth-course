@@ -1,0 +1,13 @@
+#[derive(Drop)]
+pub enum Decision {
+    Approved(u8),
+    Declined(u8),
+}
+
+pub fn decide(available: u8, cost: u8) -> Decision {
+    if cost <= available {
+        Decision::Approved(available - cost)
+    } else {
+        Decision::Declined(available)
+    }
+}

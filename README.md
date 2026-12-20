@@ -1,5 +1,7 @@
 # Rattle In Depth
 
+**New to Rattle?** Start with [Learn Rattle by Building](learn-rattle/). Six guided lessons take you from a credit cap to a tool-budget gate, with worked examples, mini-projects, and quick checks. [Notion lessons](https://app.notion.com/p/43cc633ae23a813e9112c98d60b04598?pvs=204)
+
 A hands-on EngineeringCoders course for software and AI engineers. Follow Anthropic's Rattle research preview from source parsing and contracts through AnTT, MIR and x86-64. Finish by specifying and testing a bounded agent tool-budget policy.
 
 [![Launch in Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/krpraveen0/rattle-in-depth-course)
