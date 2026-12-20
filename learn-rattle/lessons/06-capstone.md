@@ -62,3 +62,7 @@ You are ready for the internals course when you can point to the guard that prev
 A deployed tool gateway would also need an atomic wallet update and a stable request identifier to prevent duplicate charges after retries. Those belong to the storage and request handling layer.
 
 [Continue into the compiler internals](../../README.md#modules)
+
+## Recorded native result
+
+The upstream Rattle reference compiler produced a Linux x86-64 executable. It returned status 0 after the cap, approval, wallet, and batch boundary checks in the reference harness. The capped-entry-point exercise has its own quick-runner checks. [Native transcript](../verification/native.txt) · [Native ELF](../verification/learning-projects.elf)

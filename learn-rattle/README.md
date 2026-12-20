@@ -46,3 +46,5 @@ This uses the upstream **Rattle reference compiler** in unproved mode and execut
 The [original module sequence](../README.md#modules) continues from this beginner path into the grammar, MIR, backend, and processor model.
 
 [Recorded quick-check terminal output](verification/practice.txt)
+
+The checked reference program also ran as a native Linux x86-64 ELF. [Native transcript](verification/native.txt) · [Native ELF](verification/learning-projects.elf) · [Starter check results](verification/starter-checks.txt)
