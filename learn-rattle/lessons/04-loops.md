@@ -33,7 +33,15 @@ while pending > 0 {
 
 ## Mini-project · Hit the byte boundaries
 
-Look for the three boundary cases in [main.rt](../src/main.rt). Predict their reports before reading the assertions.
+Create your own starter from the repository root. The command prints the file to edit and the exact practice command for that copy.
+
+```bash
+python3 learn-rattle/start-project.py 04
+```
+
+Reconstruct the missing loop in the starter's `src/batch.rt`. After it passes, add the exact-depletion case in that copy's `src/main.rt`.
+
+Look for the three boundary cases in the starter's `src/main.rt`. Predict their reports before reading the assertions.
 
 | Initial | Cost | Requests | What it exercises |
 | --- | --- | --- | --- |
@@ -41,7 +49,7 @@ Look for the three boundary cases in [main.rt](../src/main.rt). Predict their re
 | 0 | 0 | 255 | All requests are approved at the maximum count |
 | 0 | 1 | 255 | All requests are refused at the maximum count |
 
-Add a fourth case with initial 255, cost 85, and four requests. Make an incorrect result return status 4. Run `bash learn-rattle/run-practice.sh`.
+Add a fourth case with initial 255, cost 85, and four requests. Make an incorrect result return status 4. Run the practice command printed for your starter.
 
 **Worked answer.** Three requests use the whole budget, and the fourth is declined. The report contains three approvals, one refusal, and zero remaining credits.
 

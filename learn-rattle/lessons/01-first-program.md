@@ -28,18 +28,23 @@ At equality both sides would give you the same number. That observation helps la
 
 ## Mini-project · Check a zero limit
 
-1. In [main.rt](../src/main.rt), find the initial `if` that returns status 1 on a failure.
-2. Predict `cap(7, 0)` and `cap(0, 0)`.
-3. Add both cases to the guard using `||`, which means *or*. The guard returns 1 if any answer is wrong.
-4. Run the quick practice checks from the repository root.
+Create your own starter from the repository root. The command prints the file to edit and the exact practice command for that copy.
 
 ```bash
-bash learn-rattle/run-practice.sh
+python3 learn-rattle/start-project.py 01
 ```
+
+Restore the branch in the starter's `src/cap.rt` so it returns the smaller input. Run the checks once before the change and once after. Then add the two zero-limit checks to the same copy.
+
+1. In your starter's `src/main.rt`, find the initial `if` that returns status 1 on a failure.
+2. Predict `cap(7, 0)` and `cap(0, 0)`.
+3. Add both cases to the guard using `||`, which means *or*. The guard returns 1 if any answer is wrong.
+4. Run the practice command printed for your starter.
+
 
 **Hint.** `cap::cap(7, 0) != 0` is true when the result differs from the expected value. The first `cap` is the module name.
 
-**Worked answer.** Both results should be 0. Add `|| cap::cap(7, 0) != 0 || cap::cap(0, 0) != 0`. To see a failure once, deliberately expect 1 in the first case. Run, observe status 1, then restore the expected zero.
+**Worked answer.** Use the `if` expression from the walkthrough to finish `cap`. Both results for a zero limit should be 0. Add `|| cap::cap(7, 0) != 0 || cap::cap(0, 0) != 0`. To see a failure once, deliberately expect 1 in the first case. Run, observe status 1, then restore the expected zero.
 
 ## Check your understanding
 

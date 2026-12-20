@@ -16,10 +16,18 @@ Start with a balance of 9, a cost of 4, and four requests. Predict the report be
 
 ## Mini-project · Add the cap at the caller boundary
 
-1. In [batch.rt](../src/batch.rt), add `run_capped` with four byte parameters: initial budget, per-request cost, requested count, and cap.
+Create your own starter from the repository root. The command prints the file to edit and the exact practice command for that copy.
+
+```bash
+python3 learn-rattle/start-project.py 06
+```
+
+The starter has a `run_capped` stub and all three checks already in `src/main.rt`. Run it once, then replace the current uncapped forwarding with the completed policy.
+
+1. In your starter's `src/batch.rt`, find the `run_capped` function. Its four parameters are initial budget, per-request cost, requested count, and cap.
 2. Compute the allowed count using the cap from Lesson 1.
 3. Pass that count into `run_batch` and return its report.
-4. Add these cases in [main.rt](../src/main.rt). Use status 4 for a mismatch.
+4. Compare your results with these cases. The supplied checks use status 4 for a mismatch.
 
 | Initial | Cost | Requested | Cap | Approved | Declined | Remaining |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -29,7 +37,7 @@ Start with a balance of 9, a cost of 4, and four requests. Predict the report be
 
 Only processed requests enter the result counters. When the limit is zero, the budget remains intact because nothing runs.
 
-**Worked answer.** Add this function beside `run_batch` after trying the exercise.
+**Worked answer.** Replace the stub with this version after trying the exercise.
 
 ```rattle
 pub fn run_capped(initial: u8, cost: u8, requests: u8, limit: u8) -> Report {
@@ -45,7 +53,7 @@ bash learn-rattle/run-practice.sh
 bash learn-rattle/run-native.sh
 ```
 
-Use the quick runner after edits. It exercises the shared language subset via Rust with overflow checking and separately checks the AnTT model. The native runner asks the upstream Rattle reference compiler to build and run the actual `.rt` files in unproved mode. It emits an ELF and prints the exit status. Rebuilding can take tens of minutes.
+Run the printed command against your starter after edits. The commands above exercise the reference sources in the repository. The quick runner uses the shared language subset via Rust with overflow checking and separately checks the AnTT model. The native runner asks the upstream Rattle reference compiler to build and run the actual `.rt` files in unproved mode. It emits an ELF and prints the exit status. Rebuilding can take tens of minutes.
 
 ## Explain what you built
 

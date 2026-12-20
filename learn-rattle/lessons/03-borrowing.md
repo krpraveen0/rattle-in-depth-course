@@ -33,11 +33,19 @@ The decline arm has no assignment. The wildcard inside `Declined(_)` means this 
 
 ## Mini-project · Apply two requests in sequence
 
-Start a fresh wallet of 9 in [main.rt](../src/main.rt). Submit charges of 4 and then 6. Check both the boolean result and the stored balance after each call. Follow the harness convention of status 3 for a wallet failure.
+Create your own starter from the repository root. The command prints the file to edit and the exact practice command for that copy.
+
+```bash
+python3 learn-rattle/start-project.py 03
+```
+
+Complete `charge` in the starter's `src/wallet.rt`. Verify the baseline, then add the two-call case in that copy's `src/main.rt`.
+
+Start a fresh wallet of 9 in your starter's `src/main.rt`. Submit charges of 4 and then 6. Check both the boolean result and the stored balance after each call. Follow the harness convention of status 3 for a wallet failure.
 
 **Hint.** Begin with `let mut purse = wallet::Wallet { available: 9 };`. Reuse that binding and pass `&mut purse` each time.
 
-**Worked answer.** Expect `(true, 5)` followed by `(false, 5)`. A caller that silently reset to the original balance would approve the second charge. Run `bash learn-rattle/run-practice.sh`. Then try removing `mut` from the binding, observe the quick compiler's diagnostic, and restore it.
+**Worked answer.** Expect `(true, 5)` followed by `(false, 5)`. A caller that silently reset to the original balance would approve the second charge. Run the practice command printed for your starter. Then try removing `mut` from the binding, observe the quick compiler's diagnostic, and restore it.
 
 ## Check your understanding
 

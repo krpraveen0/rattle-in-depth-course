@@ -44,14 +44,46 @@ pub fn remaining(available: u8, cost: u8) -> u8
 
 ## Mini-project · Read a goal and finish its proof
 
-1. In [Lib.antt](../proof/Lib.antt), temporarily replace the proof body of `exact_debit` with `?show_exact_debit`.
-2. Run `bash learn-rattle/run-practice.sh` and read the displayed inputs, `enough` premise, and equality.
+Create your own starter from the repository root. The command prints the file to edit and the exact practice command for that copy.
+
+```bash
+python3 learn-rattle/start-project.py 05
+```
+
+The starter already contains the named hole. Run it to inspect the goal, then edit the starter's `proof/Lib.antt`.
+
+1. In your starter's `proof/Lib.antt`, find `?show_exact_debit` in `exact_debit`.
+2. Run the practice command printed for your starter and read the displayed inputs, `enough` premise, and equality.
 3. Find a counterexample to the equality when the premise is removed. Try available 9 and cost 10.
-4. Restore `exact_debit available cost enough = grind enough` and rerun until every declaration is admitted with zero holes.
+4. Write `exact_debit available cost enough = grind enough` and rerun until every declaration is admitted with zero holes.
 5. Compare `approve_step` and `decline_step`. Name the number that decreases in both proofs and which counter increases in each.
 
 **Worked answer.** Without the premise, the request costing 10 is refused, leaving 9. Adding the refused cost would give 19 rather than 9. The premise tells the proof that the approval branch applies. In both accounting lemmas `pending` decreases by one.
 
 The exercise checks the mathematical model and its accounting lemmas. A full proved Rattle build checks the connection between an implementation and its stated contract.
+
+## What an open goal looks like
+
+This is the complete output from running the proof starter before filling its hole. Read the context above `⊢` first. The line beginning with `⊢` is the equality you owe. The check succeeds after the hole is filled.
+
+```text
+Quick runtime checks using rustc with overflow checks enabled
+Quick project executable exit=0
+
+Independent proof check using the pinned AnTT
+src/Lib.antt:16:37: goal ?show_exact_debit in `exact_debit`
+    available : ℕ
+    cost : ℕ
+    enough : cost ≤ available
+  ⊢ after available cost + cost ≡ available  (unfolded: cond (is_le (compare cost available)) (available - cost) available + cost ≡ available)  (`is_le (compare cost available)` computes no further: `is_le` matches on `compare cost available`)
+    (to paste this, add: from Prim.Native.Nat use compare; from native.Bool use is_le)
+src/Lib.antt: 8 declaration(s) admitted, 0 rejected, 1 with holes; native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 29 of the kernel item(s) this session admitted
+```
+
+## Check your understanding
+
+**Which fact lets you select the approval branch?** The named premise `enough` tells you that cost is at most the available balance.
+
+**Why can the Rattle function return a byte?** In the successful branch the subtraction is nonnegative and no larger than the old balance. In the refusal branch the original byte is returned.
 
 [Next lesson · Put the policy together](06-capstone.md)

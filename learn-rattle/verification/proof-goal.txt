@@ -1,0 +1,11 @@
+Quick runtime checks using rustc with overflow checks enabled
+Quick project executable exit=0
+
+Independent proof check using the pinned AnTT
+src/Lib.antt:16:37: goal ?show_exact_debit in `exact_debit`
+    available : ℕ
+    cost : ℕ
+    enough : cost ≤ available
+  ⊢ after available cost + cost ≡ available  (unfolded: cond (is_le (compare cost available)) (available - cost) available + cost ≡ available)  (`is_le (compare cost available)` computes no further: `is_le` matches on `compare cost available`)
+    (to paste this, add: from Prim.Native.Nat use compare; from native.Bool use is_le)
+src/Lib.antt: 8 declaration(s) admitted, 0 rejected, 1 with holes; native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 29 of the kernel item(s) this session admitted

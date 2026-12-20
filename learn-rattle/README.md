@@ -12,6 +12,16 @@ Open the [course repository in Codespaces](https://codespaces.new/krpraveen0/rat
 bash learn-rattle/run-practice.sh
 ```
 
+## Work in a starter copy
+
+Start the first mini-project and follow the printed path and command.
+
+```bash
+python3 learn-rattle/start-project.py 01
+```
+
+Choose `01` through `06` for the corresponding lesson. Each copy has one incomplete mini-project and working earlier pieces. Run the supplied tests before filling the missing work. The default reference sources are available for comparison, and a fresh starter copy always starts from the same baseline.
+
 The quick runner translates two small pieces of entry-point scaffolding for Rust, then runs the examples with overflow checks enabled. The function bodies come from the same `.rt` files. It also checks the AnTT mathematical model with the pinned AnTT tool. A failure in the runtime suite returns 1 for the cap, 2 for decisions, 3 for the wallet, or 4 for batches.
 
 | Lesson | Mini-project | What you'll learn |

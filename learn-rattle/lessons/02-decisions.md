@@ -37,7 +37,15 @@ match decision::decide(9, 9) {
 
 ## Mini-project · Distinguish unchanged balances
 
-Add two checks to [main.rt](../src/main.rt). Make the wildcard return status 2 each time, then run `bash learn-rattle/run-practice.sh`.
+Create your own starter from the repository root. The command prints the file to edit and the exact practice command for that copy.
+
+```bash
+python3 learn-rattle/start-project.py 02
+```
+
+Fill in the branch in the starter's `src/decision.rt` and run the checks. Then add two matches in that copy's `src/main.rt`.
+
+Make the wildcard return status 2 in each new check, then rerun the command printed for your starter.
 
 | Call | Expected pattern |
 | --- | --- |
@@ -46,7 +54,7 @@ Add two checks to [main.rt](../src/main.rt). Make the wildcard return status 2 e
 
 **Hint.** Trace `cost <= available` independently for each call. The number inside the variant can stay the same regardless of the decision.
 
-**Worked answer.** The patterns are `decision::Decision::Approved(9)` and `decision::Decision::Declined(0)`. A switch from `<=` to `<` would also break the original `decide(9, 9)` check.
+**Worked answer.** Use `cost <= available` to select the two variants. The additional check patterns are `decision::Decision::Approved(9)` and `decision::Decision::Declined(0)`. A switch from `<=` to `<` would also break the original `decide(9, 9)` check.
 
 ## Check your understanding
 

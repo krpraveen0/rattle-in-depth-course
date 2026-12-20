@@ -2,6 +2,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source scripts/toolchain.sh
+project=${1:-learn-rattle}
+if [[ "$#" -gt 1 || ! -f "$project/src/main.rt" || ! -f "$project/proof/Lib.antt" ]]; then
+    printf '%s\n' 'Usage: bash learn-rattle/run-practice.sh [project-directory]' >&2
+    exit 2
+fi
 
 if [[ ! -x "$ANTT" ]]; then
     printf '%s\n' 'Run bash scripts/setup.sh first.' >&2
@@ -11,7 +16,7 @@ fi
 practice=$(mktemp -d "$course_root/.lab-work/learning-practice.XXXXXX")
 trap 'rm -rf -- "$practice"' EXIT
 mkdir -p "$practice/runtime" "$practice/formal/src"
-for source in learn-rattle/src/*.rt; do
+for source in "$project"/src/*.rt; do
     name=${source##*/}
     # The examples use a shared Rust syntax subset. Rattle handles Drop with its own marker.
     sed '/^#\[derive(Drop)\]$/d' "$source" > "$practice/runtime/${name%.rt}.rs"
@@ -38,7 +43,7 @@ if [[ "$status" != 0 ]]; then
 fi
 
 printf '\n%s\n' 'Independent proof check using the pinned AnTT'
-cp learn-rattle/proof/Lib.antt "$practice/formal/src/Lib.antt"
+cp "$project/proof/Lib.antt" "$practice/formal/src/Lib.antt"
 python3 - "$practice/formal/antt-project.json" "$RATTLE_UPSTREAM" <<'PY'
 import json
 import sys

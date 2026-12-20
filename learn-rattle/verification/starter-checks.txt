@@ -1,0 +1,6 @@
+Lesson 01: starter exit=1; worked solution exit=0
+Lesson 02: starter exit=2; worked solution exit=0
+Lesson 03: starter exit=3; worked solution exit=0
+Lesson 04: starter exit=4; worked solution exit=0
+Lesson 05: starter exit=1; worked solution exit=0
+Lesson 06: starter exit=4; worked solution exit=0
